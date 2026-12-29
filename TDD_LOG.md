@@ -4,8 +4,8 @@ Mức AI: AI-0 khi viết test cốt lõi, chạy cho đỏ, đọc diff và com
 
 Repo này dựng sẵn cho Bài 8 bằng `starter/setup-after-task3.js`: ba vòng Test 1 đến Task 3 là bản mẫu của người soạn (mã ở commit Task do người soạn viết thay agent). Bài 8 chỉ điền mục 4.
 
-- Họ tên: ...
-- Lớp: ...
+- Họ tên: Nguyễn Thị Kim Lệ
+- Lớp: CNTT4
 - Antigravity IDE (bản, nếu xem được ở mục giới thiệu của IDE; không thấy thì ghi "không thấy"): không dùng ở ba vòng dựng sẵn
 - Mô hình agent đang chọn trong ô nhập của agent: không dùng ở ba vòng dựng sẵn
 
@@ -54,4 +54,8 @@ Repo này dựng sẵn cho Bài 8 bằng `starter/setup-after-task3.js`: ba vòn
 
 | Tên test biên | Tiêu chí hoặc câu của spec | Bản sai cố ý bắt được (chép từ `node ../check.mjs advanced todo-api`) |
 |---|---|---|
-| ... | ... | ... |
+| GET /tasks: due_to không phải ngày có thật trả INVALID_QUERY | 15 | ngày chỉ kiểm dạng YYYY-MM-DD, nhận cả ngày không có thật; chỉ kiểm ngày của due_from, bỏ qua due_to |
+| GET /tasks: assignee_id bằng 0 trả INVALID_QUERY | 8, 14 | assignee_id nhận số 0 |
+| GET /tasks: assignee_id không có trong nhóm trả mảng rỗng | 13 | assignee_id không có trong nhóm báo lỗi thay vì trả mảng rỗng |
+| GET /tasks: khoảng hạn một ngày gồm đúng việc hạn ngày đó | 11 | khoảng hạn một ngày (due_from bằng due_to) bị coi là ngược |
+| GET /tasks: ô tìm chỉ có khoảng trắng được xem là rỗng | 5, 6 | không bỏ khoảng trắng nào (ô tìm chỉ có dấu cách không còn là rỗng) |
